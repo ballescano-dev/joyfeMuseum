@@ -1,6 +1,7 @@
 package com.angelballescano.joyfemuseum.model;
 
 public enum ArtPeriod {
+    ANCIENT_HISTORY("Edad Antigua"),
     RENAISSANCE("Renacimiento"),
     BAROQUE("Barroco"),
     NEOCLASSICISM("Neoclasicismo"),
