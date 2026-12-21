@@ -4,23 +4,37 @@ import com.angelballescano.joyfemuseum.dto.ArtPieceRequest;
 import com.angelballescano.joyfemuseum.dto.ArtPieceResponse;
 import com.angelballescano.joyfemuseum.dto.ArtPieceSummaryResponse;
 import com.angelballescano.joyfemuseum.exception.ArtPieceNotFoundException;
+import com.angelballescano.joyfemuseum.exception.MuseumNotFoundException;
 import com.angelballescano.joyfemuseum.mapper.ArtPieceMapper;
 import com.angelballescano.joyfemuseum.model.ArtPeriod;
 import com.angelballescano.joyfemuseum.model.ArtPiece;
+import com.angelballescano.joyfemuseum.model.Museum;
 import com.angelballescano.joyfemuseum.model.PieceType;
 import com.angelballescano.joyfemuseum.repository.ArtPieceRepository;
+import com.angelballescano.joyfemuseum.repository.MuseumRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 
 @Service
 public class ArtPieceService {
     private final ArtPieceRepository artPieceRepository;
     private final ArtPieceMapper artPieceMapper;
+    private final MuseumRepository museumRepository;
+    private final MuseumService museumService;
 
-    public ArtPieceService(ArtPieceRepository artPieceRepository, ArtPieceMapper artPieceMapper) {
+    public ArtPieceService(
+        ArtPieceRepository artPieceRepository,
+        ArtPieceMapper artPieceMapper,
+        MuseumRepository museumRepository,
+        MuseumService museumService
+    ) {
         this.artPieceRepository = artPieceRepository;
         this.artPieceMapper = artPieceMapper;
+        this.museumRepository = museumRepository;
+        this.museumService = museumService;
     }
 
     public List<ArtPieceSummaryResponse> findAll(ArtPeriod period, PieceType type, Integer year) {
@@ -37,6 +51,7 @@ public class ArtPieceService {
     }
 
     public ArtPieceResponse create(ArtPieceRequest request) {
+        museumService.getMuseum(request.museumId());
         ArtPiece artPieceEntity = artPieceMapper.toEntity(artPieceRepository.nextId(), request);
         ArtPiece newArtPiece = artPieceRepository.save(artPieceEntity);
         return artPieceMapper.toResponse(newArtPiece);

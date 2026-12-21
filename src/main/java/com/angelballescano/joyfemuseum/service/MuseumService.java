@@ -55,7 +55,7 @@ public class MuseumService {
         if (!museumRepository.deleteById(id)) throw new MuseumNotFoundException(id);
     }
 
-    private Museum getMuseum(String id) {
+    public Museum getMuseum(String id) {
         return museumRepository.findById(id).orElseThrow(() -> new MuseumNotFoundException(id));
     }
 }
