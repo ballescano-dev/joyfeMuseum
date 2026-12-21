@@ -1,0 +1,71 @@
+package com.angelballescano.joyfemuseum.service;
+
+import com.angelballescano.joyfemuseum.dto.ArtPieceRequest;
+import com.angelballescano.joyfemuseum.dto.ArtPieceResponse;
+import com.angelballescano.joyfemuseum.dto.ArtPieceSummaryResponse;
+import com.angelballescano.joyfemuseum.exception.ArtPieceNotFoundException;
+import com.angelballescano.joyfemuseum.mapper.ArtPieceMapper;
+import com.angelballescano.joyfemuseum.model.ArtPeriod;
+import com.angelballescano.joyfemuseum.model.ArtPiece;
+import com.angelballescano.joyfemuseum.model.PieceType;
+import com.angelballescano.joyfemuseum.repository.ArtPieceRepository;
+
+import java.util.List;
+
+public class ArtPieceService {
+    private final ArtPieceRepository artPieceRepository;
+    private final ArtPieceMapper artPieceMapper;
+
+    public ArtPieceService(ArtPieceRepository artPieceRepository, ArtPieceMapper artPieceMapper) {
+        this.artPieceRepository = artPieceRepository;
+        this.artPieceMapper = artPieceMapper;
+    }
+
+    public List<ArtPieceSummaryResponse> findAll(ArtPeriod period, PieceType type, Integer year) {
+        return artPieceRepository.findAll().stream()
+            .filter(artPiece -> period == null || artPiece.period() == period)
+            .filter(artPiece -> type == null || artPiece.type() == type)
+            .filter(artPiece -> year == null || artPiece.year() == year)
+            .map(artPieceMapper::toSummary)
+            .toList();
+    }
+
+    public ArtPieceResponse findById(String id) {
+        return artPieceMapper.toResponse(getArtPiece(id));
+    }
+
+    public ArtPieceResponse create(ArtPieceRequest request) {
+        ArtPiece artPieceEntity = artPieceMapper.toEntity(artPieceRepository.nextId(), request);
+        ArtPiece newArtPiece = artPieceRepository.save(artPieceEntity);
+        return artPieceMapper.toResponse(newArtPiece);
+    }
+
+    public ArtPieceResponse replace(String id, ArtPieceRequest request) {
+        getArtPiece(id);
+        ArtPiece selectedArtPiece = artPieceMapper.toEntity(id, request);
+        ArtPiece savedArtPiece = artPieceRepository.save(selectedArtPiece);
+        return artPieceMapper.toResponse(savedArtPiece);
+    }
+
+    public void delete(String id) {
+        if (!artPieceRepository.deleteById(id)) throw new ArtPieceNotFoundException(id);
+    }
+
+//    public ArtPieceResponse replaceProperty(String id, ArtPieceRequest request) {
+//        ArtPiece selectedArtPiece = getArtPiece(id);
+//        if (selectedArtPiece.museumId() != null) selectedArtPiece
+//        ArtPiece artPieceEntity = artPieceMapper.toEntity(id, request);
+//        ArtPiece savedArtPiece = artPieceRepository.save(artPieceEntity);
+//        return artPieceMapper.toResponse(savedArtPiece);
+//    }
+
+    public List<ArtPieceSummaryResponse> findAllByMuseum(String museumId) {
+        return artPieceRepository.findByMuseumId(museumId).stream()
+            .map(artPieceMapper::toSummary)
+            .toList();
+    }
+
+    private ArtPiece getArtPiece(String id) {
+        return artPieceRepository.findById(id).orElseThrow(() -> new ArtPieceNotFoundException(id));
+    }
+}
