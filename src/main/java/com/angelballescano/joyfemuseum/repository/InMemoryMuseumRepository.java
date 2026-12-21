@@ -2,6 +2,7 @@ package com.angelballescano.joyfemuseum.repository;
 
 import com.angelballescano.joyfemuseum.model.Country;
 import com.angelballescano.joyfemuseum.model.Museum;
+import org.springframework.stereotype.Repository;
 
 import java.util.Comparator;
 import java.util.List;
@@ -10,6 +11,7 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
+@Repository
 public class InMemoryMuseumRepository implements MuseumRepository {
     private final Map<String, Museum> museums = new ConcurrentHashMap<>();
     private final AtomicInteger sequence = new AtomicInteger();

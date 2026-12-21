@@ -4,7 +4,9 @@ import com.angelballescano.joyfemuseum.dto.MuseumRequest;
 import com.angelballescano.joyfemuseum.dto.MuseumResponse;
 import com.angelballescano.joyfemuseum.dto.MuseumSummaryResponse;
 import com.angelballescano.joyfemuseum.model.Museum;
+import org.springframework.stereotype.Component;
 
+@Component
 public class MuseumMapper {
     public Museum toEntity(String id, MuseumRequest request) {
         return new Museum(id, request.name(), request.country(), request.openingDate(), request.ticketPrice());

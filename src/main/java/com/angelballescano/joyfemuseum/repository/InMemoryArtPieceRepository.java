@@ -1,11 +1,13 @@
 package com.angelballescano.joyfemuseum.repository;
 
 import com.angelballescano.joyfemuseum.model.ArtPiece;
+import org.springframework.stereotype.Repository;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
+@Repository
 public class InMemoryArtPieceRepository implements ArtPieceRepository {
     private final Map<String, ArtPiece> artPieces = new ConcurrentHashMap<>();
     private final AtomicInteger sequence = new AtomicInteger();

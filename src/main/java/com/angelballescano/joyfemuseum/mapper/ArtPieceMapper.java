@@ -4,7 +4,9 @@ import com.angelballescano.joyfemuseum.dto.ArtPieceRequest;
 import com.angelballescano.joyfemuseum.dto.ArtPieceResponse;
 import com.angelballescano.joyfemuseum.dto.ArtPieceSummaryResponse;
 import com.angelballescano.joyfemuseum.model.ArtPiece;
+import org.springframework.stereotype.Component;
 
+@Component
 public class ArtPieceMapper {
     public ArtPiece toEntity(String id, ArtPieceRequest request) {
         return new ArtPiece(
