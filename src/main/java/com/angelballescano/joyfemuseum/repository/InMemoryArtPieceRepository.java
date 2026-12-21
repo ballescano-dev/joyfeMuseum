@@ -18,13 +18,6 @@ public class InMemoryArtPieceRepository implements ArtPieceRepository {
     }
 
     @Override
-    public List<ArtPiece> findByYear(int year) {
-        return findAll().stream()
-            .filter(artPiece -> artPiece.year() == year)
-            .toList();
-    }
-
-    @Override
     public ArtPiece save(ArtPiece artPiece) {
         artPieces.put(artPiece.id(), artPiece);
         return artPiece;
