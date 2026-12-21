@@ -53,13 +53,21 @@ public class ArtPieceService {
         if (!artPieceRepository.deleteById(id)) throw new ArtPieceNotFoundException(id);
     }
 
-//    public ArtPieceResponse replaceProperty(String id, ArtPieceRequest request) {
-//        ArtPiece selectedArtPiece = getArtPiece(id);
-//        if (selectedArtPiece.museumId() != null) selectedArtPiece
-//        ArtPiece artPieceEntity = artPieceMapper.toEntity(id, request);
-//        ArtPiece savedArtPiece = artPieceRepository.save(artPieceEntity);
-//        return artPieceMapper.toResponse(savedArtPiece);
-//    }
+    public ArtPieceResponse replaceProperty(String id, ArtPieceRequest request) {
+        ArtPiece selectedArtPiece = getArtPiece(id);
+        ArtPiece updated = new ArtPiece(
+            selectedArtPiece.id(),
+            request.museumId() != null ? request.museumId() : selectedArtPiece.museumId(),
+            request.name() != null ? request.name() : selectedArtPiece.name(),
+            request.author() != null ? request.author() : selectedArtPiece.author(),
+            request.year() != null ? request.year() : selectedArtPiece.year(),
+            request.isRestored() != null ? request.isRestored() : selectedArtPiece.isRestored(),
+            request.period() != null ? request.period() : selectedArtPiece.period(),
+            request.type() != null ? request.type() : selectedArtPiece.type()
+        );
+        ArtPiece savedArtPiece = artPieceRepository.save(updated);
+        return artPieceMapper.toResponse(savedArtPiece);
+    }
 
     public List<ArtPieceSummaryResponse> findAllByMuseum(String museumId) {
         return artPieceRepository.findByMuseumId(museumId).stream()
