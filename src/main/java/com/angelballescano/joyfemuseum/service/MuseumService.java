@@ -3,22 +3,24 @@ package com.angelballescano.joyfemuseum.service;
 import com.angelballescano.joyfemuseum.dto.MuseumRequest;
 import com.angelballescano.joyfemuseum.dto.MuseumResponse;
 import com.angelballescano.joyfemuseum.dto.MuseumSummaryResponse;
+import com.angelballescano.joyfemuseum.exception.MuseumHasArtPiecesException;
 import com.angelballescano.joyfemuseum.exception.MuseumNotFoundException;
 import com.angelballescano.joyfemuseum.mapper.MuseumMapper;
 import com.angelballescano.joyfemuseum.model.Country;
 import com.angelballescano.joyfemuseum.model.Museum;
 import com.angelballescano.joyfemuseum.repository.MuseumRepository;
-import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
 public class MuseumService {
     private final MuseumRepository museumRepository;
     private final MuseumMapper museumMapper;
+    private final ArtPieceService artPieceService;
 
-    public MuseumService(MuseumRepository museumRepository, MuseumMapper museumMapper) {
+    public MuseumService(MuseumRepository museumRepository, MuseumMapper museumMapper, ArtPieceService artPieceService) {
         this.museumRepository = museumRepository;
         this.museumMapper = museumMapper;
+        this.artPieceService = artPieceService;
     }
 
     public List<MuseumSummaryResponse> findAll(Country country) {
@@ -47,6 +49,7 @@ public class MuseumService {
     }
 
     public void delete(String id) {
+        if (artPieceService.findAllByMuseum(id).size() > 0) throw new MuseumHasArtPiecesException(id);
         if (!museumRepository.deleteById(id)) throw new MuseumNotFoundException(id);
     }
 
