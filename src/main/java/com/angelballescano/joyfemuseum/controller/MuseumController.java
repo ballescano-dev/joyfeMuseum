@@ -1,9 +1,11 @@
 package com.angelballescano.joyfemuseum.controller;
 
+import com.angelballescano.joyfemuseum.dto.ArtPieceSummaryResponse;
 import com.angelballescano.joyfemuseum.dto.MuseumRequest;
 import com.angelballescano.joyfemuseum.dto.MuseumResponse;
 import com.angelballescano.joyfemuseum.dto.MuseumSummaryResponse;
 import com.angelballescano.joyfemuseum.model.Country;
+import com.angelballescano.joyfemuseum.service.ArtPieceService;
 import com.angelballescano.joyfemuseum.service.MuseumService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,9 +19,11 @@ import java.util.List;
 @RequestMapping("/api/v1/museums")
 public class MuseumController {
     private final MuseumService museumService;
+    private final ArtPieceService artPieceService;
 
-    public MuseumController(MuseumService museumService) {
+    public MuseumController(MuseumService museumService, ArtPieceService artPieceService) {
         this.museumService = museumService;
+        this.artPieceService = artPieceService;
     }
 
     @GetMapping
@@ -33,6 +37,14 @@ public class MuseumController {
     @GetMapping("/{id}")
     public MuseumResponse findById(@PathVariable String id) {
         return museumService.findById(id);
+    }
+
+    @GetMapping("/{id}/art-pieces")
+    public ResponseEntity<List<ArtPieceSummaryResponse>> findArtPiecesByMuseum(@PathVariable String id) {
+        List<ArtPieceSummaryResponse> artPieces = artPieceService.findAllByMuseum(id);
+        return ResponseEntity.ok()
+            .header("X-Total-Count", String.valueOf(artPieces.size()))
+            .body(artPieces);
     }
 
     @PostMapping
@@ -55,5 +67,4 @@ public class MuseumController {
     public void deleteMuseum(@PathVariable String id) {
         museumService.delete(id);
     }
-
 }
