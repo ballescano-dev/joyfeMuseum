@@ -9,5 +9,5 @@ public interface Repository<T, ID> {
     List<T> findAll();
     boolean delete(ID id);
     int count();
-    int nextId();
+    String nextId();
 }
