@@ -9,9 +9,11 @@ import com.angelballescano.joyfemuseum.mapper.MuseumMapper;
 import com.angelballescano.joyfemuseum.model.Country;
 import com.angelballescano.joyfemuseum.model.Museum;
 import com.angelballescano.joyfemuseum.repository.MuseumRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class MuseumService {
     private final MuseumRepository museumRepository;
     private final MuseumMapper museumMapper;

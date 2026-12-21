@@ -9,9 +9,11 @@ import com.angelballescano.joyfemuseum.model.ArtPeriod;
 import com.angelballescano.joyfemuseum.model.ArtPiece;
 import com.angelballescano.joyfemuseum.model.PieceType;
 import com.angelballescano.joyfemuseum.repository.ArtPieceRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class ArtPieceService {
     private final ArtPieceRepository artPieceRepository;
     private final ArtPieceMapper artPieceMapper;
