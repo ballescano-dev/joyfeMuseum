@@ -16,6 +16,7 @@ public class InMemoryArtPieceRepository implements ArtPieceRepository {
     public List<ArtPiece> findByMuseumId(String museumId) {
         return findAll().stream()
             .filter(artPiece -> Objects.equals(artPiece.museumId(), museumId))
+            .sorted(Comparator.comparing(ArtPiece::name))
             .toList();
     }
 
