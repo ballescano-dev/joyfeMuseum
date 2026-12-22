@@ -1,0 +1,21 @@
+info:
+  name: art-pieces/{id}
+  type: http
+  seq: 12
+
+http:
+  method: DELETE
+  url: http://localhost:8080/api/v1/art-pieces/{{id}}
+  auth: inherit
+
+runtime:
+  variables:
+    - name: id
+      value: AP0001
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

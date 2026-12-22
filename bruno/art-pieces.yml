@@ -1,0 +1,29 @@
+info:
+  name: art-pieces
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: http://localhost:8080/api/v1/art-pieces
+  params:
+    - name: period
+      value: BAROQUE
+      type: query
+      disabled: true
+    - name: type
+      value: SCULPTURE
+      type: query
+      disabled: true
+    - name: year
+      value: "1511"
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

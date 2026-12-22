@@ -1,0 +1,28 @@
+info:
+  name: art-pieces/{id}
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: http://localhost:8080/api/v1/art-pieces
+  body:
+    type: json
+    data: |-
+      {
+        "museumId": "M0003",
+        "name": "Apolo y Dafne",
+        "author": "Gian Lorenzo Bernini",
+        "year": 1625,
+        "isRestored": false,
+        "period": "BAROQUE",
+        "type": "SCULPTURE"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

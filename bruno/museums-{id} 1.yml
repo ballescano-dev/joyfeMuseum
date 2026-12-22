@@ -1,0 +1,30 @@
+info:
+  name: museums/{id}
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: http://localhost:8080/api/v1/museums/{{id}}
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Guggenheim",
+        "country": "ESP",
+        "openingDate": "1997-10-18",
+        "ticketPrice": 11.65
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: id
+      value: M0007
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
