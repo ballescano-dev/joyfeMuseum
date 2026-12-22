@@ -6,11 +6,7 @@ Representación de una colección de museos (recurso principal) con sus respecti
 
 ## Cómo arrancarla
 ```bash
-./mvnw spring-boot:run
-```
-En PowerShell
-```bash
-./mvnw.cmd spring-boot:run
+.\gradlew.bat bootRun
 ```
 La API queda en http://localhost:8080. Los datos de ejemplo se cargan al arrancar.
 
