@@ -48,6 +48,7 @@ public class MuseumController {
     }
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<MuseumResponse> createMuseum(@RequestBody MuseumRequest request) {
         MuseumResponse museumCreated = museumService.create(request);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
@@ -63,7 +64,7 @@ public class MuseumController {
     }
 
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteMuseum(@PathVariable String id) {
         museumService.delete(id);
     }

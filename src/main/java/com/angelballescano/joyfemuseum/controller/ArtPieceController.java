@@ -6,6 +6,7 @@ import com.angelballescano.joyfemuseum.dto.ArtPieceSummaryResponse;
 import com.angelballescano.joyfemuseum.model.ArtPeriod;
 import com.angelballescano.joyfemuseum.model.PieceType;
 import com.angelballescano.joyfemuseum.service.ArtPieceService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -36,6 +37,7 @@ public class ArtPieceController {
         return artPieceService.findById(id);
     }
 
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
     public ResponseEntity<ArtPieceResponse> createArtPiece(@RequestBody ArtPieceRequest request) {
         ArtPieceResponse artPieceCreated = artPieceService.create(request);
@@ -59,6 +61,7 @@ public class ArtPieceController {
         return ResponseEntity.ok(artPieceService.replaceProperty(id, request));
     }
 
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
     public void deleteArtPiece(@PathVariable String id) {
         artPieceService.delete(id);
