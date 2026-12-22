@@ -12,6 +12,7 @@ En PowerShell
 ```bash
 ./mvnw.cmd spring-boot:run
 ```
+La API queda en http://localhost:8080. Los datos de ejemplo se cargan al arrancar.
 
 ## Endpoints
 | Método | Ruta | Qué hace | Respuesta |
@@ -38,4 +39,4 @@ En PowerShell
 - PUT del recurso secundario (`PUT /api/v1/art-pieces/{id}`).
 
 ## Decisiones
-El año de la obra que sea antes de Cristo (a.C.) está representado en números negativos. Por ejemplo, el año 100 a.C. se representa como `-100`.
+El año de la obra que sea antes de Cristo (a. C.) está representado en números negativos. Por ejemplo, el año 100 a. C. se representa como `-100`.
