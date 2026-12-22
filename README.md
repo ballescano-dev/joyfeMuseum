@@ -2,22 +2,40 @@
 > Autor: Ángel Ballesteros Cano · 2.º DAW · DWES · Proyecto 1
 
 ## Tema
-Representación de una colección de museos con sus respectivos cuadros. El recurso principal es el cuadro, con el id del museo.
+Representación de una colección de museos (recurso principal) con sus respectivos cuadros o esculturas (recurso secundario). Se relacionan a través del ID del recurso principal en el recurso secundario, es decir, el cuadro o la escultura contiene el ID del museo al que pertenece.
 
 ## Cómo arrancarla
+```bash
+./mvnw spring-boot:run
+```
 En PowerShell
-```powershell
+```bash
 ./mvnw.cmd spring-boot:run
 ```
 
 ## Endpoints
 | Método | Ruta | Qué hace | Respuesta |
-| :-: | -- | -- | :-: |
+| :-: | -- | -- | -- |
 | GET | `/api/v1/museums` | Obtiene todos los museos | 200 |
+| GET | `/api/v1/museums/{id}` | Obtiene el detalle de un museo | 200 o 404 |
+| GET | `/api/v1/museums/{id}/art-pieces` | Obtiene todas las obras de un museo | 200 |
+| POST | `/api/v1/museums` | Crea un nuevo museo | 204 |
+| PUT | `/api/v1/museums/{id}` | Modifica un museo existente |  |
+| DELETE | `/api/v1/museums/{id}` | Elimina un museo | 204 |
+| GET | `/api/v1/art-pieces` | Obtiene todas las obras | 200 |
+| GET | `/api/v1/art-pieces/{id}` | Obtiene el detalle de una obra | 200 o 404 |
+| POST | `/api/v1/art-pieces` | Crea una nueva obra | 204 |
+| PUT | `/api/v1/art-pieces/{id}` | Modifica una obra |  |
+| PATCH | `/api/v1/art-pieces/{id}` | Modifica determinadas propiedades de una obra |  |
+| DELETE | `/api/v1/art-pieces/{id}` | Elimina una obra de arte | 204 |
 
 ## Reglas de negocio
 
+
 ## Ampliaciones
+- PATCH que cambia un campo (`PATCH /api/v1/art-pieces/{id}`).
+- Filtros combinados en `GET /api/v1/art-pieces` con tres parámetros (época artística, tipo de obra y año de publicación).
+- PUT del recurso secundario (`PUT /api/v1/art-pieces/{id}`).
 
 ## Decisiones
-Algo que hayas decidido tú y por qué.
+El año de la obra que sea antes de Cristo (a.C.) está representado en números negativos. Por ejemplo, el año 100 a.C. se representa como `-100`.
