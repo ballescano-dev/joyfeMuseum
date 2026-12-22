@@ -37,7 +37,6 @@ public class MuseumService {
     }
 
     public MuseumResponse create(MuseumRequest request) {
-//        TODO: comprobar que el museo no existe
         Museum museumEntity = museumMapper.toEntity(museumRepository.nextId(), request);
         Museum newMuseum = museumRepository.save(museumEntity);
         return museumMapper.toResponse(newMuseum);
@@ -55,7 +54,7 @@ public class MuseumService {
         if (!museumRepository.deleteById(id)) throw new MuseumNotFoundException(id);
     }
 
-    public Museum getMuseum(String id) {
+    private Museum getMuseum(String id) {
         return museumRepository.findById(id).orElseThrow(() -> new MuseumNotFoundException(id));
     }
 }

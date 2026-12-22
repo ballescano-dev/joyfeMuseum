@@ -15,26 +15,21 @@ import com.angelballescano.joyfemuseum.repository.MuseumRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
 
 @Service
 public class ArtPieceService {
     private final ArtPieceRepository artPieceRepository;
     private final ArtPieceMapper artPieceMapper;
     private final MuseumRepository museumRepository;
-    private final MuseumService museumService;
 
     public ArtPieceService(
         ArtPieceRepository artPieceRepository,
         ArtPieceMapper artPieceMapper,
-        MuseumRepository museumRepository,
-        MuseumService museumService
+        MuseumRepository museumRepository
     ) {
         this.artPieceRepository = artPieceRepository;
         this.artPieceMapper = artPieceMapper;
         this.museumRepository = museumRepository;
-        this.museumService = museumService;
     }
 
     public List<ArtPieceSummaryResponse> findAll(ArtPeriod period, PieceType type, Integer year) {
@@ -51,7 +46,7 @@ public class ArtPieceService {
     }
 
     public ArtPieceResponse create(ArtPieceRequest request) {
-        museumService.getMuseum(request.museumId());
+        getMuseum(request.museumId());
         ArtPiece artPieceEntity = artPieceMapper.toEntity(artPieceRepository.nextId(), request);
         ArtPiece newArtPiece = artPieceRepository.save(artPieceEntity);
         return artPieceMapper.toResponse(newArtPiece);
@@ -92,5 +87,9 @@ public class ArtPieceService {
 
     private ArtPiece getArtPiece(String id) {
         return artPieceRepository.findById(id).orElseThrow(() -> new ArtPieceNotFoundException(id));
+    }
+
+    private Museum getMuseum(String id) {
+        return museumRepository.findById(id).orElseThrow(() -> new MuseumNotFoundException(id));
     }
 }
