@@ -19,7 +19,7 @@ La API queda en http://localhost:8080. Los datos de ejemplo se cargan al arranca
 | :-: | -- | -- | -- |
 | GET | `/api/v1/museums?country=ESP` | Obtiene todos los museos por país. El filtro es opcional (si no se pone, se obtienen todos). | 200 (también si la lista está vacía), 400 si el país no se puede convertir |
 | GET | `/api/v1/museums/{id}` | Obtiene el detalle de un museo. | 200 o 404 |
-| GET | `/api/v1/museums/{id}/art-pieces` | Obtiene todas las obras de un museo. | 200 (devuelve `[]` si no hay obras; actualmente también si el museo no existe) |
+| GET | `/api/v1/museums/{id}/art-pieces` | Obtiene todas las obras de un museo. | 200 (devuelve `[]` si no hay obras) |
 | POST | `/api/v1/museums` | Crea un nuevo museo y devuelve su URI en `Location`. | 201, 400 si el cuerpo no es válido, 415 si el tipo de contenido no es compatible |
 | PUT | `/api/v1/museums/{id}` | Sustituye los datos de un museo existente. | 200, 404 si no existe, 400 si el cuerpo no es válido, 415 si el tipo de contenido no es compatible |
 | DELETE | `/api/v1/museums/{id}` | Elimina un museo. | 204 si se elimina correctamente, 404 si no existe, 500 si tiene obras asociadas |
@@ -31,6 +31,10 @@ La API queda en http://localhost:8080. Los datos de ejemplo se cargan al arranca
 | DELETE | `/api/v1/art-pieces/{id}` | Elimina una obra de arte. | 204 si se elimina correctamente, 404 si no existe |
 
 ## Reglas de negocio
+- Cada obra pertenece a un museo mediante `museumId`. Al crear una obra, el museo indicado debe existir.
+- No se puede eliminar un museo mientras tenga obras asociadas.
+- Las consultas de detalle y las operaciones PUT, PATCH y DELETE por ID requieren que el recurso exista; si no, se responde con `404`.
+- El país del museo, el periodo artístico y el tipo de obra están limitados a los valores definidos por `Country`, `ArtPeriod` y `PieceType`.
 
 
 ## Ampliaciones
